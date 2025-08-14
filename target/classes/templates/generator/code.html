@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>代码生成 - OpenHands快速开发平台</title>
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/admin-lte/2.4.18/css/skins/skin-blue.min.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/bootstrap-table/1.21.4/bootstrap-table.min.css">
+</head>
+<body class="hold-transition skin-blue sidebar-mini">
+<div class="wrapper">
+    <!-- 头部导航 -->
+    <header class="main-header">
+        <a href="/" class="logo">
+            <span class="logo-mini"><b>OH</b></span>
+            <span class="logo-lg"><b>OpenHands</b> 平台</span>
+        </a>
+        <nav class="navbar navbar-static-top">
+            <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button">
+                <span class="sr-only">Toggle navigation</span>
+            </a>
+        </nav>
+    </header>
+    
+    <!-- 左侧菜单 -->
+    <aside class="main-sidebar">
+        <section class="sidebar">
+            <ul class="sidebar-menu" data-widget="tree">
+                <li><a href="/"><i class="fa fa-dashboard"></i> <span>首页</span></a></li>
+                <li class="treeview active">
+                    <a href="#">
+                        <i class="fa fa-cogs"></i> <span>代码生成</span>
+                        <span class="pull-right-container">
+                            <i class="fa fa-angle-left pull-right"></i>
+                        </span>
+                    </a>
+                    <ul class="treeview-menu">
+                        <li><a href="/generator/datasource"><i class="fa fa-circle-o"></i> 数据源管理</a></li>
+                        <li><a href="/generator/table"><i class="fa fa-circle-o"></i> 数据表管理</a></li>
+                        <li class="active"><a href="/generator/code"><i class="fa fa-circle-o"></i> 代码生成</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+    </aside>
+    
+    <!-- 内容区域 -->
+    <div class="content-wrapper">
+        <section class="content-header">
+            <h1>
+                代码生成
+                <small>自动生成业务代码</small>
+            </h1>
+            <ol class="breadcrumb">
+                <li><a href="/"><i class="fa fa-dashboard"></i> 首页</a></li>
+                <li><a href="#">代码生成</a></li>
+                <li class="active">代码生成</li>
+            </ol>
+        </section>
+        
+        <section class="content">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="box box-primary">
+                        <div class="box-header with-border">
+                            <h3 class="box-title">代码生成器</h3>
+                        </div>
+                        <div class="box-body">
+                            <!-- 生成配置 -->
+                            <form class="form-horizontal" id="generatorForm">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">数据表</label>
+                                    <div class="col-sm-4">
+                                        <select class="form-control" name="tableName" required>
+                                            <option value="">请选择数据表</option>
+                                            <option value="sys_user">sys_user (用户表)</option>
+                                            <option value="sys_role">sys_role (角色表)</option>
+                                            <option value="sys_menu">sys_menu (菜单表)</option>
+                                            <option value="sys_dept">sys_dept (部门表)</option>
+                                        </select>
+                                    </div>
+                                    <label class="col-sm-2 control-label">模块名称</label>
+                                    <div class="col-sm-4">
+                                        <input type="text" class="form-control" name="moduleName" placeholder="如：system" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">包名</label>
+                                    <div class="col-sm-4">
+                                        <input type="text" class="form-control" name="packageName" value="com.openhands.platform" required>
+                                    </div>
+                                    <label class="col-sm-2 control-label">作者</label>
+                                    <div class="col-sm-4">
+                                        <input type="text" class="form-control" name="author" value="OpenHands" required>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">表前缀</label>
+                                    <div class="col-sm-4">
+                                        <input type="text" class="form-control" name="tablePrefix" value="sys_" placeholder="如：sys_">
+                                    </div>
+                                    <label class="col-sm-2 control-label">生成类型</label>
+                                    <div class="col-sm-4">
+                                        <select class="form-control" name="generatorType" required>
+                                            <option value="crud">CRUD（增删改查）</option>
+                                            <option value="tree">树表（左右菜单）</option>
+                                            <option value="sub">主子表（一对多）</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label">生成功能</label>
+                                    <div class="col-sm-10">
+                                        <div class="checkbox-inline">
+                                            <label><input type="checkbox" name="functions" value="entity" checked> 实体类</label>
+                                        </div>
+                                        <div class="checkbox-inline">
+                                            <label><input type="checkbox" name="functions" value="mapper" checked> Mapper</label>
+                                        </div>
+                                        <div class="checkbox-inline">
+                                            <label><input type="checkbox" name="functions" value="service" checked> Service</label>
+                                        </div>
+                                        <div class="checkbox-inline">
+                                            <label><input type="checkbox" name="functions" value="controller" checked> Controller</label>
+                                        </div>
+                                        <div class="checkbox-inline">
+                                            <label><input type="checkbox" name="functions" value="html" checked> 页面</label>
+                                        </div>
+                                        <div class="checkbox-inline">
+                                            <label><input type="checkbox" name="functions" value="js" checked> JS脚本</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <div class="col-sm-offset-2 col-sm-10">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fa fa-code"></i> 生成代码
+                                        </button>
+                                        <button type="button" class="btn btn-success" id="previewBtn">
+                                            <i class="fa fa-eye"></i> 预览代码
+                                        </button>
+                                        <button type="button" class="btn btn-info" id="downloadBtn">
+                                            <i class="fa fa-download"></i> 下载代码
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 代码预览 -->
+            <div class="row" id="codePreview" style="display: none;">
+                <div class="col-md-12">
+                    <div class="box box-info">
+                        <div class="box-header with-border">
+                            <h3 class="box-title">代码预览</h3>
+                        </div>
+                        <div class="box-body">
+                            <div class="nav-tabs-custom">
+                                <ul class="nav nav-tabs">
+                                    <li class="active"><a href="#entity-tab" data-toggle="tab">Entity</a></li>
+                                    <li><a href="#mapper-tab" data-toggle="tab">Mapper</a></li>
+                                    <li><a href="#service-tab" data-toggle="tab">Service</a></li>
+                                    <li><a href="#controller-tab" data-toggle="tab">Controller</a></li>
+                                    <li><a href="#html-tab" data-toggle="tab">HTML</a></li>
+                                </ul>
+                                <div class="tab-content">
+                                    <div class="active tab-pane" id="entity-tab">
+                                        <pre><code id="entityCode">// Entity代码将在这里显示</code></pre>
+                                    </div>
+                                    <div class="tab-pane" id="mapper-tab">
+                                        <pre><code id="mapperCode">// Mapper代码将在这里显示</code></pre>
+                                    </div>
+                                    <div class="tab-pane" id="service-tab">
+                                        <pre><code id="serviceCode">// Service代码将在这里显示</code></pre>
+                                    </div>
+                                    <div class="tab-pane" id="controller-tab">
+                                        <pre><code id="controllerCode">// Controller代码将在这里显示</code></pre>
+                                    </div>
+                                    <div class="tab-pane" id="html-tab">
+                                        <pre><code id="htmlCode"><!-- HTML代码将在这里显示 --></code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- 页脚 -->
+    <footer class="main-footer">
+        <strong>Copyright &copy; 2024 <a href="#">OpenHands</a>.</strong> All rights reserved.
+    </footer>
+</div>
+
+<script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/layer/3.5.1/layer.min.js"></script>
+
+<script>
+$(function() {
+    // 生成代码
+    $('#generatorForm').on('submit', function(e) {
+        e.preventDefault();
+        
+        var formData = $(this).serialize();
+        
+        layer.load(1, {shade: [0.1,'#fff']});
+        
+        $.ajax({
+            url: '/generator/generate',
+            type: 'POST',
+            data: formData,
+            dataType: 'json',
+            success: function(result) {
+                layer.closeAll('loading');
+                if (result.code === 200) {
+                    layer.msg('代码生成成功！', {icon: 1});
+                } else {
+                    layer.msg(result.message, {icon: 2});
+                }
+            },
+            error: function() {
+                layer.closeAll('loading');
+                layer.msg('网络错误，请稍后重试', {icon: 2});
+            }
+        });
+    });
+    
+    // 预览代码
+    $('#previewBtn').on('click', function() {
+        $('#codePreview').show();
+        
+        // 模拟代码预览
+        $('#entityCode').text(`package com.openhands.platform.modules.system.entity;
+
+import com.openhands.platform.core.entity.BaseEntity;
+
+/**
+ * 用户实体
+ * 
+ * @author OpenHands
+ * @since 1.0.0
+ */
+public class SysUser extends BaseEntity {
+    
+    private String username;
+    private String password;
+    private String realName;
+    private String email;
+    
+    // Getters and Setters
+    public String getUsername() {
+        return username;
+    }
+    
+    public void setUsername(String username) {
+        this.username = username;
+    }
+    
+    // ... 其他getter/setter方法
+}`);
+        
+        $('#mapperCode').text(`package com.openhands.platform.modules.system.mapper;
+
+import com.openhands.platform.modules.system.entity.SysUser;
+import org.apache.ibatis.annotations.Mapper;
+
+/**
+ * 用户Mapper
+ * 
+ * @author OpenHands
+ * @since 1.0.0
+ */
+@Mapper
+public interface SysUserMapper {
+    
+    int insert(SysUser sysUser);
+    
+    int deleteById(Long id);
+    
+    int updateById(SysUser sysUser);
+    
+    SysUser selectById(Long id);
+}`);
+        
+        layer.msg('代码预览已生成', {icon: 1});
+    });
+    
+    // 下载代码
+    $('#downloadBtn').on('click', function() {
+        layer.msg('代码下载功能开发中...', {icon: 0});
+    });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+/workspace/project/openHands/src/main/java/com/openhands/platform/common/config/CustomUserDetailsService.java
+/workspace/project/openHands/src/main/java/com/openhands/platform/core/entity/BaseEntity.java
+/workspace/project/openHands/src/main/java/com/openhands/platform/common/exception/GlobalExceptionHandler.java
+/workspace/project/openHands/src/main/java/com/openhands/platform/modules/system/controller/LoginController.java
+/workspace/project/openHands/src/main/java/com/openhands/platform/modules/system/service/impl/SysUserServiceImpl.java
+/workspace/project/openHands/src/main/java/com/openhands/platform/RapidDevPlatformApplication.java
+/workspace/project/openHands/src/main/java/com/openhands/platform/modules/system/mapper/SysUserMapper.java
+/workspace/project/openHands/src/main/java/com/openhands/platform/common/exception/BusinessException.java
+/workspace/project/openHands/src/main/java/com/openhands/platform/common/result/PageResult.java
+/workspace/project/openHands/src/main/java/com/openhands/platform/common/result/Result.java
+/workspace/project/openHands/src/main/java/com/openhands/platform/modules/system/service/SysUserService.java
+/workspace/project/openHands/src/main/java/com/openhands/platform/common/config/SecurityConfig.java
+/workspace/project/openHands/src/main/java/com/openhands/platform/modules/generator/controller/GeneratorController.java
+/workspace/project/openHands/src/main/java/com/openhands/platform/modules/system/entity/SysUser.java

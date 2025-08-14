@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>OpenHands快速开发平台</title>
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/bootstrap/3.4.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/admin-lte/2.4.18/css/AdminLTE.min.css">
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/admin-lte/2.4.18/css/skins/skin-blue.min.css">
+</head>
+<body class="hold-transition skin-blue sidebar-mini">
+<div class="wrapper">
+    <!-- 头部导航 -->
+    <header class="main-header">
+        <a href="/" class="logo">
+            <span class="logo-mini"><b>OH</b></span>
+            <span class="logo-lg"><b>OpenHands</b> 平台</span>
+        </a>
+        
+        <nav class="navbar navbar-static-top">
+            <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button">
+                <span class="sr-only">Toggle navigation</span>
+            </a>
+            
+            <div class="navbar-custom-menu">
+                <ul class="nav navbar-nav">
+                    <!-- 消息通知 -->
+                    <li class="dropdown messages-menu">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            <i class="fa fa-envelope-o"></i>
+                            <span class="label label-success">4</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li class="header">您有4条新消息</li>
+                            <li class="footer"><a href="#">查看所有消息</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- 用户菜单 -->
+                    <li class="dropdown user user-menu">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            <img src="https://cdn.bootcdn.net/ajax/libs/admin-lte/2.4.18/img/user2-160x160.jpg" class="user-image" alt="User Image">
+                            <span class="hidden-xs">管理员</span>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li class="user-header">
+                                <img src="https://cdn.bootcdn.net/ajax/libs/admin-lte/2.4.18/img/user2-160x160.jpg" class="img-circle" alt="User Image">
+                                <p>管理员 - 系统管理员</p>
+                            </li>
+                            <li class="user-footer">
+                                <div class="pull-left">
+                                    <a href="#" class="btn btn-default btn-flat">个人资料</a>
+                                </div>
+                                <div class="pull-right">
+                                    <a href="/logout" class="btn btn-default btn-flat">退出</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- 左侧菜单 -->
+    <aside class="main-sidebar">
+        <section class="sidebar">
+            <div class="user-panel">
+                <div class="pull-left image">
+                    <img src="https://cdn.bootcdn.net/ajax/libs/admin-lte/2.4.18/img/user2-160x160.jpg" class="img-circle" alt="User Image">
+                </div>
+                <div class="pull-left info">
+                    <p>管理员</p>
+                    <a href="#"><i class="fa fa-circle text-success"></i> 在线</a>
+                </div>
+            </div>
+            
+            <ul class="sidebar-menu" data-widget="tree">
+                <li class="header">主导航</li>
+                
+                <li class="active">
+                    <a href="/"><i class="fa fa-dashboard"></i> <span>首页</span></a>
+                </li>
+                
+                <li class="treeview">
+                    <a href="#">
+                        <i class="fa fa-users"></i> <span>系统管理</span>
+                        <span class="pull-right-container">
+                            <i class="fa fa-angle-left pull-right"></i>
+                        </span>
+                    </a>
+                    <ul class="treeview-menu">
+                        <li><a href="/system/user"><i class="fa fa-circle-o"></i> 用户管理</a></li>
+                        <li><a href="/system/role"><i class="fa fa-circle-o"></i> 角色管理</a></li>
+                        <li><a href="/system/menu"><i class="fa fa-circle-o"></i> 菜单管理</a></li>
+                        <li><a href="/system/dept"><i class="fa fa-circle-o"></i> 部门管理</a></li>
+                        <li><a href="/system/post"><i class="fa fa-circle-o"></i> 岗位管理</a></li>
+                        <li><a href="/system/dict"><i class="fa fa-circle-o"></i> 字典管理</a></li>
+                        <li><a href="/system/config"><i class="fa fa-circle-o"></i> 参数设置</a></li>
+                    </ul>
+                </li>
+                
+                <li class="treeview">
+                    <a href="#">
+                        <i class="fa fa-cogs"></i> <span>代码生成</span>
+                        <span class="pull-right-container">
+                            <i class="fa fa-angle-left pull-right"></i>
+                        </span>
+                    </a>
+                    <ul class="treeview-menu">
+                        <li><a href="/generator/datasource"><i class="fa fa-circle-o"></i> 数据源管理</a></li>
+                        <li><a href="/generator/table"><i class="fa fa-circle-o"></i> 数据表管理</a></li>
+                        <li><a href="/generator/code"><i class="fa fa-circle-o"></i> 代码生成</a></li>
+                    </ul>
+                </li>
+                
+                <li class="treeview">
+                    <a href="#">
+                        <i class="fa fa-bar-chart"></i> <span>系统监控</span>
+                        <span class="pull-right-container">
+                            <i class="fa fa-angle-left pull-right"></i>
+                        </span>
+                    </a>
+                    <ul class="treeview-menu">
+                        <li><a href="/monitor/online"><i class="fa fa-circle-o"></i> 在线用户</a></li>
+                        <li><a href="/monitor/loginlog"><i class="fa fa-circle-o"></i> 登录日志</a></li>
+                        <li><a href="/monitor/operlog"><i class="fa fa-circle-o"></i> 操作日志</a></li>
+                        <li><a href="/monitor/server"><i class="fa fa-circle-o"></i> 服务监控</a></li>
+                        <li><a href="/druid"><i class="fa fa-circle-o"></i> 数据监控</a></li>
+                    </ul>
+                </li>
+                
+                <li class="treeview">
+                    <a href="#">
+                        <i class="fa fa-puzzle-piece"></i> <span>扩展功能</span>
+                        <span class="pull-right-container">
+                            <i class="fa fa-angle-left pull-right"></i>
+                        </span>
+                    </a>
+                    <ul class="treeview-menu">
+                        <li><a href="/workflow"><i class="fa fa-circle-o"></i> 工作流引擎</a></li>
+                        <li><a href="/cms"><i class="fa fa-circle-o"></i> 内容管理</a></li>
+                        <li><a href="/message"><i class="fa fa-circle-o"></i> 消息推送</a></li>
+                        <li><a href="/schedule"><i class="fa fa-circle-o"></i> 定时任务</a></li>
+                        <li><a href="/storage"><i class="fa fa-circle-o"></i> 对象存储</a></li>
+                        <li><a href="/report"><i class="fa fa-circle-o"></i> 报表设计</a></li>
+                        <li><a href="/preview"><i class="fa fa-circle-o"></i> 文件预览</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+    </aside>
+    
+    <!-- 内容区域 -->
+    <div class="content-wrapper">
+        <section class="content-header">
+            <h1>
+                控制台
+                <small>系统概览</small>
+            </h1>
+            <ol class="breadcrumb">
+                <li><a href="/"><i class="fa fa-dashboard"></i> 首页</a></li>
+                <li class="active">控制台</li>
+            </ol>
+        </section>
+        
+        <section class="content">
+            <!-- 统计卡片 -->
+            <div class="row">
+                <div class="col-lg-3 col-xs-6">
+                    <div class="small-box bg-aqua">
+                        <div class="inner">
+                            <h3>150</h3>
+                            <p>用户数量</p>
+                        </div>
+                        <div class="icon">
+                            <i class="fa fa-users"></i>
+                        </div>
+                        <a href="/system/user" class="small-box-footer">
+                            更多信息 <i class="fa fa-arrow-circle-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-xs-6">
+                    <div class="small-box bg-green">
+                        <div class="inner">
+                            <h3>53</h3>
+                            <p>角色数量</p>
+                        </div>
+                        <div class="icon">
+                            <i class="fa fa-user-secret"></i>
+                        </div>
+                        <a href="/system/role" class="small-box-footer">
+                            更多信息 <i class="fa fa-arrow-circle-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-xs-6">
+                    <div class="small-box bg-yellow">
+                        <div class="inner">
+                            <h3>44</h3>
+                            <p>菜单数量</p>
+                        </div>
+                        <div class="icon">
+                            <i class="fa fa-list"></i>
+                        </div>
+                        <a href="/system/menu" class="small-box-footer">
+                            更多信息 <i class="fa fa-arrow-circle-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-xs-6">
+                    <div class="small-box bg-red">
+                        <div class="inner">
+                            <h3>65</h3>
+                            <p>在线用户</p>
+                        </div>
+                        <div class="icon">
+                            <i class="fa fa-user-plus"></i>
+                        </div>
+                        <a href="/monitor/online" class="small-box-footer">
+                            更多信息 <i class="fa fa-arrow-circle-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 快捷操作 -->
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="box box-primary">
+                        <div class="box-header with-border">
+                            <h3 class="box-title">快捷操作</h3>
+                        </div>
+                        <div class="box-body">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <a href="/generator/code" class="btn btn-app">
+                                        <i class="fa fa-code"></i> 代码生成
+                                    </a>
+                                </div>
+                                <div class="col-md-3">
+                                    <a href="/system/user" class="btn btn-app">
+                                        <i class="fa fa-users"></i> 用户管理
+                                    </a>
+                                </div>
+                                <div class="col-md-3">
+                                    <a href="/monitor/server" class="btn btn-app">
+                                        <i class="fa fa-server"></i> 系统监控
+                                    </a>
+                                </div>
+                                <div class="col-md-3">
+                                    <a href="/druid" class="btn btn-app">
+                                        <i class="fa fa-database"></i> 数据监控
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 系统信息 -->
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="box box-info">
+                        <div class="box-header with-border">
+                            <h3 class="box-title">系统信息</h3>
+                        </div>
+                        <div class="box-body">
+                            <table class="table table-bordered">
+                                <tr>
+                                    <td>系统名称</td>
+                                    <td>OpenHands快速开发平台</td>
+                                </tr>
+                                <tr>
+                                    <td>系统版本</td>
+                                    <td>1.0.0</td>
+                                </tr>
+                                <tr>
+                                    <td>Java版本</td>
+                                    <td>1.8</td>
+                                </tr>
+                                <tr>
+                                    <td>Spring Boot版本</td>
+                                    <td>2.7.18</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="box box-success">
+                        <div class="box-header with-border">
+                            <h3 class="box-title">技术栈</h3>
+                        </div>
+                        <div class="box-body">
+                            <ul class="list-unstyled">
+                                <li><i class="fa fa-check text-green"></i> Spring Boot</li>
+                                <li><i class="fa fa-check text-green"></i> Apache Shiro</li>
+                                <li><i class="fa fa-check text-green"></i> MyBatis</li>
+                                <li><i class="fa fa-check text-green"></i> Beetl Template</li>
+                                <li><i class="fa fa-check text-green"></i> Bootstrap</li>
+                                <li><i class="fa fa-check text-green"></i> AdminLTE</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- 页脚 -->
+    <footer class="main-footer">
+        <div class="pull-right hidden-xs">
+            <b>Version</b> 1.0.0
+        </div>
+        <strong>Copyright &copy; 2024 <a href="#">OpenHands</a>.</strong> All rights reserved.
+    </footer>
+</div>
+
+<script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/admin-lte/2.4.18/js/adminlte.min.js"></script>
+</body>
+</html>
